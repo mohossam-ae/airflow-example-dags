@@ -56,7 +56,6 @@ with DAG('s3_upload',
          max_active_runs=1,
          schedule_interval='0 12 8-14,22-28 * 6',  # https://airflow.apache.org/docs/stable/scheduler.html#dag-runs
          default_args=default_args,
-         catchup=False # enable if you don't want historical dag runs to run
          ) as dag:
 
     t0 = DummyOperator(task_id='start')
