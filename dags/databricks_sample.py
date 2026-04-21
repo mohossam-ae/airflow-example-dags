@@ -77,7 +77,6 @@ catchup=False) as dag:
         task_id='check_for_file',
         bucket_key='globetelecom/copy_*',
         poke_interval=45,
-        timeout=600,
         wildcard_match=True,
         bucket_name=BUCKET,
         aws_conn_id=S3_CONN_ID)
